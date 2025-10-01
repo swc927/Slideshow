@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slideshow by SWC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <h1 class="logo">Slideshow by SWC</h1>
+    <p class="tag">Glowing slideshow to video. Smooth motion. Flexible captions.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <h2>Project settings</h2>
+      <div class="grid-3">
+        <label>Upload photos
+          <input id="fileInput" type="file" multiple accept="image/*" />
+        </label>
+        <label>Background music
+          <input id="musicInput" type="file" accept="audio/*" />
+        </label>
+        <label>Total length
+          <div class="inline">
+            <input id="totalMin" type="number" min="0" value="0" aria-label="minutes" />
+            <span>min</span>
+            <input id="totalSec" type="number" min="0" max="59" value="45" aria-label="seconds" />
+            <span>sec</span>
+          </div>
+        </label>
+
+        <label>Aspect
+          <select id="aspect">
+            <option value="16:9" selected>16:9 Landscape</option>
+            <option value="9:16">9:16 Vertical reels</option>
+            <option value="1:1">1:1 Square</option>
+            <option value="4:5">4:5 Portrait</option>
+          </select>
+        </label>
+
+        <label>Resolution
+          <select id="resolution">
+            <option value="1920x1080" selected>1920 x 1080 Full HD</option>
+            <option value="2560x1440">2560 x 1440 QHD</option>
+            <option value="3840x2160">3840 x 2160 Four K</option>
+            <option value="7680x4320">7680 x 4320 Eight K</option>
+            <option value="1080x1920">1080 x 1920 Vertical HD</option>
+            <option value="2160x3840">2160 x 3840 Vertical Four K</option>
+            <option value="1080x1080">1080 x 1080 Square</option>
+            <option value="2048x2048">2048 x 2048 Square high res</option>
+          </select>
+        </label>
+
+        <label>Frames per second
+          <select id="fps">
+            <option>24</option>
+            <option selected>30</option>
+            <option>60</option>
+          </select>
+        </label>
+
+        <label>Transition seconds
+          <input id="transition" type="number" step="0.1" value="2" min="0" max="3" />
+        </label>
+
+        <label>Transition type
+          <select id="transitionType">
+            <option value="dissolve" selected>Dissolve</option>
+            <option value="cross">Crossfade</option>
+            <option value="dipBlack">Fade through black</option>
+          </select>
+        </label>
+
+        <label>Transition curve
+          <select id="transitionCurve">
+            <option value="smooth" selected>Smooth</option>
+            <option value="cubic">Cubic ease</option>
+            <option value="linear">Linear</option>
+          </select>
+        </label>
+
+        <label>Ken Burns intensity
+          <input id="kbIntensity" type="range" min="0" max="100" value="60" />
+        </label>
+
+        <label>Caption size percent
+          <input id="captionScale" type="range" min="60" max="160" value="100" />
+        </label>
+
+        <label>Use file name as caption on import
+          <input id="useFileName" type="checkbox" />
+        </label>
+
+        <div class="row">
+          <button id="autoDurations" class="btn secondary">Auto distribute</button>
+          <button id="fillFromNames" class="btn">Fill captions from file names</button>
+          <button id="preset1080" class="btn">Preset Full HD</button>
+          <button id="preset4k" class="btn">Preset Four K</button>
+          <button id="preset8k" class="btn">Preset Eight K</button>
+          <button id="clearSlides" class="btn danger">Clear slides</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel slides">
+      <h2>Slides</h2>
+      <div id="slidesList" class="slides-list"></div>
+    </section>
+
+    <section class="panel stage">
+      <h2>Stage</h2>
+      <canvas id="stage" width="1920" height="1080"></canvas>
+      <div class="row">
+        <button id="previewBtn" class="btn">Preview</button>
+        <button id="stopBtn" class="btn secondary">Stop</button>
+        <button id="renderBtn" class="btn glow">Render video</button>
+        <a id="downloadLink" class="btn link disabled" href="#" download="auraslides.webm">Download</a>
+      </div>
+      <div class="progress">
+        <div id="progressBar" class="bar"></div>
+        <span id="progressText">Idle</span>
+      </div>
+      <p id="lengthInfo" class="hint">Planned 0:00 Estimated 0:00</p>
+      <p class="hint">Rendering is local. Choose thirty frames for stability at high sizes.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with care. Images and audio stay on your device.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+
+</html>
