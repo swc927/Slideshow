@@ -960,3 +960,18 @@
   sizeStage();
   paintSlidesList();
 })();
+
+// 30s story
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const values = {"aspect": "9:16", "fps": 30, "totalMin": 0, "totalSec": 30, "transition": 0.4, "transitionType": "cross"};
+    for (const [key, value] of Object.entries(values)) {
+      const input = field(key);
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  });
+})();

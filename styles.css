@@ -219,3 +219,15 @@ a.button-link.disabled {
   transition: opacity 0.12s;
   backdrop-filter: blur(2px);
 }
+
+@media screen and (max-width: 760px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .actions, .buttons, .row, .hero, .hero_actions, .stage-controls, .prompt-actions, .pillset { flex-wrap: wrap; }
+  .panel, .stage, .card, .controls, .field, .hero_actions, .stage-wrap, .slide-body, input, select, textarea, button {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  .panel, .stage-wrap { height: auto; } #stage { max-width: 100%; }
+}
